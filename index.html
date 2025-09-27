@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendPulse - Social Media Trends Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A6CF7;
+            --secondary: #6C757D;
+            --accent: #6F42C1;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --bg-light: #F0F5FF;
+            --card-bg: #FFFFFF;
+            --text-dark: #2D3748;
+            --text-light: #718096;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234A6CF7" opacity="0.05"/></svg>');
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .dashboard-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .overview-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .instagram { background: linear-gradient(135deg, #E1306C, #F77737); }
+        .twitter { background: linear-gradient(135deg, #1DA1F2, #1C9CEA); }
+        .youtube { background: linear-gradient(135deg, #FF0000, #FF6B6B); }
+        .google { background: linear-gradient(135deg, #4285F4, #34A853); }
+
+        .card-content h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .card-content .count {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content .trend {
+            font-size: 0.9rem;
+            color: var(--success);
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .trending-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .trending-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .platform-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .instagram-tag { background: rgba(225, 48, 108, 0.1); color: #E1306C; }
+        .twitter-tag { background: rgba(29, 161, 242, 0.1); color: #1DA1F2; }
+        .youtube-tag { background: rgba(255, 0, 0, 0.1); color: #FF0000; }
+
+        .sentiment {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .positive { background: rgba(40, 167, 69, 0.1); color: var(--success); }
+        .neutral { background: rgba(108, 117, 125, 0.1); color: var(--secondary); }
+        .negative { background: rgba(220, 53, 69, 0.1); color: var(--danger); }
+
+        .trending-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .trending-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .ai-insight {
+            background: rgba(74, 108, 247, 0.05);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .ai-insight i {
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container, .platform-distribution {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container h3, .platform-distribution h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .chart, .distribution-chart {
+            height: 250px;
+            position: relative;
+        }
+
+        .heatmap-section {
+            margin-bottom: 2rem;
+        }
+
+        .heatmap {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .heatmap-cell {
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .heatmap-cell:hover {
+            transform: scale(1.05);
+        }
+
+        .high-heat { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; }
+        .medium-heat { background: linear-gradient(135deg, #4ECDC4, #6EE7E7); color: white; }
+        .low-heat { background: linear-gradient(135deg, #45B7D1, #7BD5F5); color: white; }
+
+        .heatmap-legend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .legend-gradient {
+            width: 200px;
+            height: 10px;
+            background: linear-gradient(90deg, #45B7D1, #4ECDC4, #FF6B6B);
+            border-radius: 5px;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+
+        .auth-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            background: var(--accent);
+        }
+
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .auth-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #A0AEC0;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #A0AEC0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .heatmap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .trending-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>TrendPulse</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline login-btn">Login</a>
+                    <a href="#" class="btn btn-primary register-btn">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Track Social Media Trends in Real-Time</h1>
+                <p>Aggregate trends from Instagram, Twitter, YouTube, and Google Trends all in one dashboard. Get AI-powered insights to stay ahead of the curve.</p>
+                <a href="#" class="btn btn-primary get-started-btn">Get Started</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="dashboard">
+                <h2 class="section-title">Why Choose TrendPulse?</h2>
+                <div class="dashboard-overview">
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Real-Time Data</h3>
+                            <p>Get live updates on trending topics across all major platforms.</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #6F42C1, #9F7AEA);">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>AI Insights</h3>
+                            <p>Our AI analyzes trends to give you predictive insights and thematic grouping.</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #28A745, #51CF66);">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Visual Analytics</h3>
+                            <p>Interactive charts and heat maps to visualize trend data effectively.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Sample Trending Topics</h2>
+                <div class="trending-grid">
+                    <div class="trending-card">
+                        <div class="trend-header">
+                            <span class="platform-tag instagram-tag">Instagram</span>
+                            <span class="sentiment positive">Positive</span>
+                        </div>
+                        <h3>#SummerVibes</h3>
+                        <p>Beach and vacation content is trending with over 2M posts</p>
+                        <div class="trend-stats">
+                            <div class="stat">
+                                <i class="fas fa-fire"></i>
+                                <span>2.1M Posts</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-line"></i>
+                                <span>+45% Growth</span>
+                            </div>
+                        </div>
+                        <div class="ai-insight">
+                            <i class="fas fa-robot"></i>
+                            <p>AI Insight: Expected to peak in 3 days as summer approaches</p>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trend-header">
+                            <span class="platform-tag twitter-tag">Twitter</span>
+                            <span class="sentiment neutral">Neutral</span>
+                        </div>
+                        <h3>Tech Innovations 2024</h3>
+                        <p>Discussions about upcoming technology trends and innovations</p>
+                        <div class="trend-stats">
+                            <div class="stat">
+                                <i class="fas fa-fire"></i>
+                                <span>850K Tweets</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-line"></i>
+                                <span>+32% Growth</span>
+                            </div>
+                        </div>
+                        <div class="ai-insight">
+                            <i class="fas fa-robot"></i>
+                            <p>AI Insight: Correlated with upcoming tech conference announcements</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <div class="dashboard">
+                <h1 class="section-title">Trend Dashboard</h1>
+                
+                <div class="filters">
+                    <button class="filter-btn active">All Platforms</button>
+                    <button class="filter-btn">Instagram</button>
+                    <button class="filter-btn">Twitter</button>
+                    <button class="filter-btn">YouTube</button>
+                    <button class="filter-btn">Google Trends</button>
+                </div>
+
+                <h2 class="section-title">Platform Overview</h2>
+                <div class="dashboard-overview">
+                    <div class="overview-card">
+                        <div class="card-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Instagram</h3>
+                            <p class="count">245</p>
+                            <p class="trend">+12% from yesterday</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Twitter (X)</h3>
+                            <p class="count">189</p>
+                            <p class="trend">+8% from yesterday</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon youtube">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>YouTube</h3>
+                            <p class="count">312</p>
+                            <p class="trend">+15% from yesterday</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon google">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Google Trends</h3>
+                            <p class="count">167</p>
+                            <p class="trend">+5% from yesterday</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Trending Topics</h2>
+                <div class="trending-grid">
+                    <div class="trending-card">
+                        <div class="trend-header">
+                            <span class="platform-tag instagram-tag">Instagram</span>
+                            <span class="sentiment positive">Positive</span>
+                        </div>
+                        <h3>#SummerVibes</h3>
+                        <p>Beach and vacation content is trending with over 2M posts</p>
+                        <div class="trend-stats">
+                            <div class="stat">
+                                <i class="fas fa-fire"></i>
+                                <span>2.1M Posts</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-line"></i>
+                                <span>+45% Growth</span>
+                            </div>
+                        </div>
+                        <div class="ai-insight">
+                            <i class="fas fa-robot"></i>
+                            <p>AI Insight: Expected to peak in 3 days as summer approaches</p>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trend-header">
+                            <span class="platform-tag twitter-tag">Twitter</span>
+                            <span class="sentiment neutral">Neutral</span>
+                        </div>
+                        <h3>Tech Innovations 2024</h3>
+                        <p>Discussions about upcoming technology trends and innovations</p>
+                        <div class="trend-stats">
+                            <div class="stat">
+                                <i class="fas fa-fire"></i>
+                                <span>850K Tweets</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-line"></i>
+                                <span>+32% Growth</span>
+                            </div>
+                        </div>
+                        <div class="ai-insight">
+                            <i class="fas fa-robot"></i>
+                            <p>AI Insight: Correlated with upcoming tech conference announcements</p>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trend-header">
+                            <span class="platform-tag youtube-tag">YouTube</span>
+                            <span class="sentiment positive">Positive</span>
+                        </div>
+                        <h3>AI Tutorials</h3>
+                        <p>Educational content about AI tools and applications gaining traction</p>
+                        <div class="trend-stats">
+                            <div class="stat">
+                                <i class="fas fa-fire"></i>
+                                <span>1.5M Views</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-line"></i>
+                                <span>+68% Growth</span>
+                            </div>
+                        </div>
+                        <div class="ai-insight">
+                            <i class="fas fa-robot"></i>
+                            <p>AI Insight: Growing interest in practical AI applications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Trend Growth Over Time</h3>
+                        <div class="chart">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="platform-distribution">
+                        <h3>Trend Distribution by Platform</h3>
+                        <div class="distribution-chart">
+                            <canvas id="platformChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heatmap-section">
+                    <h2 class="section-title">Trending Categories Heat Map</h2>
+                    <div class="heatmap">
+                        <div class="heatmap-grid">
+                            <div class="heatmap-cell high-heat">Entertainment</div>
+                            <div class="heatmap-cell medium-heat">Technology</div>
+                            <div class="heatmap-cell low-heat">Sports</div>
+                            <div class="heatmap-cell high-heat">Lifestyle</div>
+                            <div class="heatmap-cell medium-heat">Business</div>
+                            <div class="heatmap-cell low-heat">Politics</div>
+                            <div class="heatmap-cell high-heat">Fashion</div>
+                            <div class="heatmap-cell medium-heat">Health</div>
+                            <div class="heatmap-cell low-heat">Education</div>
+                        </div>
+                        <div class="heatmap-legend">
+                            <span>Low</span>
+                            <div class="legend-gradient"></div>
+                            <span>High</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Login to TrendPulse</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+                <div class="auth-links">
+                    <p>Don't have an account? <a href="#" class="register-link">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Page -->
+    <section id="register" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Create an Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirm">Confirm Password</label>
+                        <input type="password" id="registerConfirm" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Register</button>
+                </form>
+                <div class="auth-links">
+                    <p>Already have an account? <a href="#" class="login-link">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TrendPulse</h3>
+                    <p>Your all-in-one solution for tracking social media trends across multiple platforms with AI-powered insights.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#" class="nav-link" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="dashboard">Dashboard</a>
+                    <a href="#" class="nav-link" data-page="about">About Us</a>
+                    <a href="#" class="nav-link" data-page="contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Platforms</h3>
+                    <a href="#">Instagram Trends</a>
+                    <a href="#">Twitter Trends</a>
+                    <a href="#">YouTube Trends</a>
+                    <a href="#">Google Trends</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@trendpulse.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Innovation City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TrendPulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const loginBtn = document.querySelector('.login-btn');
+            const registerBtn = document.querySelector('.register-btn');
+            const getStartedBtn = document.querySelector('.get-started-btn');
+            const loginLink = document.querySelector('.login-link');
+            const registerLink = document.querySelector('.register-link');
+            
+            // Show page function
+            function showPage(pageId) {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Add event listeners to nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Auth buttons
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('login');
+            });
+            
+            registerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('register');
+            });
+            
+            getStartedBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('dashboard');
+            });
+            
+            loginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('login');
+            });
+            
+            registerLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('register');
+            });
+            
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Login functionality would be implemented here!');
+                showPage('dashboard');
+            });
+            
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Registration functionality would be implemented here!');
+                showPage('dashboard');
+            });
+            
+            // Filter buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // In a real app, this would filter the dashboard content
+                });
+            });
+            
+            // Initialize charts on dashboard page
+            function initCharts() {
+                // Trend Growth Chart
+                const trendCtx = document.getElementById('trendChart').getContext('2d');
+                new Chart(trendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [
+                            {
+                                label: 'Instagram',
+                                data: [65, 59, 80, 81, 56, 55, 70],
+                                borderColor: '#E1306C',
+                                backgroundColor: 'rgba(225, 48, 108, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            },
+                            {
+                                label: 'Twitter',
+                                data: [28, 48, 40, 19, 86, 27, 90],
+                                borderColor: '#1DA1F2',
+                                backgroundColor: 'rgba(29, 161, 242, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            },
+                            {
+                                label: 'YouTube',
+                                data: [45, 25, 60, 30, 70, 40, 85],
+                                borderColor: '#FF0000',
+                                backgroundColor: 'rgba(255, 0, 0, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        }
+                    }
+                });
+                
+                // Platform Distribution Chart
+                const platformCtx = document.getElementById('platformChart').getContext('2d');
+                new Chart(platformCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Instagram', 'Twitter', 'YouTube', 'Google Trends'],
+                        datasets: [{
+                            data: [30, 25, 35, 10],
+                            backgroundColor: [
+                                '#E1306C',
+                                '#1DA1F2',
+                                '#FF0000',
+                                '#4285F4'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Initialize charts when dashboard is shown
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        if (document.getElementById('dashboard').classList.contains('active')) {
+                            initCharts();
+                        }
+                    }
+                });
+            });
+            
+            observer.observe(document.getElementById('dashboard'), {
+                attributes: true
+            });
+        });
+    </script>
+</body>
+</html>

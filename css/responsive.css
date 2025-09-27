@@ -1,0 +1,530 @@
+/* responsive.css */
+/* Responsive Design Styles for TrendPulse Dashboard */
+
+/* Tablet Devices (768px to 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header-content {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .dashboard-overview {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .trending-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .charts-section {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .chart, .distribution-chart {
+        height: 300px;
+    }
+    
+    .heatmap-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Adjust hero section for tablets */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+        max-width: 90%;
+    }
+    
+    /* Navigation adjustments */
+    nav ul {
+        gap: 1.5rem;
+    }
+    
+    /* Filter buttons adjustments */
+    .filters {
+        justify-content: center;
+    }
+}
+
+/* Mobile Devices (481px to 767px) */
+@media (max-width: 767px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* Header adjustments for mobile */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .logo {
+        justify-content: center;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .auth-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Hero section mobile adjustments */
+    .hero {
+        padding: 2rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+    
+    /* Dashboard mobile adjustments */
+    .dashboard {
+        padding: 1rem 0;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .overview-card {
+        padding: 1rem;
+    }
+    
+    .trending-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .trending-card {
+        padding: 1rem;
+    }
+    
+    .trend-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .trend-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-container, .platform-distribution {
+        padding: 1rem;
+    }
+    
+    .chart, .distribution-chart {
+        height: 250px;
+    }
+    
+    /* Heatmap mobile adjustments */
+    .heatmap {
+        padding: 1rem;
+    }
+    
+    .heatmap-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    
+    .heatmap-cell {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .legend-gradient {
+        width: 150px;
+    }
+    
+    /* Filter buttons mobile adjustments */
+    .filters {
+        overflow-x: auto;
+        padding-bottom: 10px;
+        justify-content: flex-start;
+    }
+    
+    .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    /* Footer mobile adjustments */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    /* Auth pages mobile adjustments */
+    .auth-card {
+        padding: 1.5rem;
+        margin: 0 10px;
+    }
+    
+    .form-group input {
+        padding: 10px;
+    }
+}
+
+/* Small Mobile Devices (320px to 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 5px;
+    }
+    
+    /* Header adjustments for small mobile */
+    .header-content {
+        gap: 0.8rem;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+    
+    .logo i {
+        font-size: 1.7rem;
+    }
+    
+    nav ul {
+        gap: 0.8rem;
+    }
+    
+    nav a {
+        padding: 4px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+    
+    /* Hero section small mobile adjustments */
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    /* Dashboard small mobile adjustments */
+    .section-title {
+        font-size: 1.3rem;
+    }
+    
+    .overview-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+    
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .card-content .count {
+        font-size: 1.5rem;
+    }
+    
+    .trending-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .ai-insight {
+        font-size: 0.8rem;
+    }
+    
+    /* Chart adjustments for small screens */
+    .chart, .distribution-chart {
+        height: 200px;
+    }
+    
+    /* Heatmap small mobile adjustments */
+    .heatmap-cell {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .heatmap-legend {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .legend-gradient {
+        width: 100%;
+    }
+    
+    /* Footer small mobile adjustments */
+    .footer-section h3 {
+        font-size: 1.1rem;
+    }
+    
+    .social-links a {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* Large Desktop Screens (1440px and above) */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .dashboard-overview {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .trending-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+    
+    .hero p {
+        font-size: 1.3rem;
+        max-width: 800px;
+    }
+}
+
+/* Ultra-wide Screens (1920px and above) */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1800px;
+    }
+    
+    .hero h1 {
+        font-size: 4rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .overview-card {
+        padding: 2rem;
+    }
+    
+    .card-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    .card-content .count {
+        font-size: 2.2rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    header, footer, .auth-buttons, .filters, .ai-insight i {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    .dashboard-overview, .trending-grid {
+        break-inside: avoid;
+    }
+    
+    .overview-card, .trending-card, .chart-container, .platform-distribution, .heatmap {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #0000FF;
+        --secondary: #000000;
+        --accent: #800080;
+        --success: #008000;
+        --warning: #FFA500;
+        --danger: #FF0000;
+        --light: #FFFFFF;
+        --dark: #000000;
+        --bg-light: #FFFFFF;
+        --card-bg: #FFFFFF;
+        --text-dark: #000000;
+        --text-light: #333333;
+        --border: #000000;
+    }
+    
+    .overview-card, .trending-card, .chart-container, .platform-distribution, .heatmap {
+        border: 2px solid var(--border);
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .overview-card:hover, .trending-card:hover, .heatmap-cell:hover {
+        transform: none;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-light: #1a1a1a;
+        --card-bg: #2d2d2d;
+        --text-dark: #ffffff;
+        --text-light: #b0b0b0;
+        --border: #404040;
+    }
+    
+    body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+    }
+}
+
+/* Orientation-specific styles */
+@media (max-width: 767px) and (orientation: landscape) {
+    .hero {
+        padding: 1.5rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .dashboard-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .trending-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .overview-card, .trending-card, .heatmap-cell {
+        transition: none;
+    }
+    
+    .overview-card:active, .trending-card:active, .heatmap-cell:active {
+        transform: scale(0.98);
+    }
+    
+    .filter-btn {
+        padding: 10px 16px;
+        min-height: 44px; /* Minimum touch target size */
+    }
+    
+    .btn {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Very small screens (less than 320px) */
+@media (max-width: 319px) {
+    .container {
+        padding: 0 2px;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    .logo i {
+        font-size: 1.5rem;
+    }
+    
+    nav ul {
+        gap: 0.5rem;
+    }
+    
+    nav a {
+        font-size: 0.8rem;
+        padding: 3px 6px;
+    }
+    
+    .hero h1 {
+        font-size: 1.4rem;
+    }
+    
+    .hero p {
+        font-size: 0.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+    
+    .overview-card, .trending-card {
+        padding: 0.8rem;
+    }
+    
+    .card-content .count {
+        font-size: 1.3rem;
+    }
+}
